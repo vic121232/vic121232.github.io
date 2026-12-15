@@ -13,12 +13,12 @@ main{max-width:900px;margin:0 auto;padding:32px 20px 64px}
 .hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:40px}
 .hero img{width:160px;height:160px;border-radius:50%;object-fit:cover;object-position:70% 25%;border:3px solid #fff}
 h1{margin:0 0 6px;font-size:2rem}.hero p{margin:0;color:var(--mute);max-width:520px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:.15s;backdrop-filter:blur(6px)}
-.card:hover,.card[aria-expanded=true]{border-color:#fff;transform:translateY(-2px);background:rgba(0,0,0,.4)}
-.card h2{margin:0 0 6px;font-size:1.15rem}.card p{margin:0;color:var(--mute);font-size:.95rem}
-.tag{display:inline-block;font-size:.75rem;color:#fff;opacity:.85;margin-bottom:8px}
-.panel{display:none;margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;backdrop-filter:blur(6px)}
+.hint{margin:0 0 10px;color:var(--mute);font-size:.9rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid #fff}
+.tab{font:inherit;font-weight:600;padding:12px 20px;border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;transition:.15s}
+.tab:hover{background:rgba(255,255,255,.28)}
+.tab[aria-selected=true]{background:#fff;color:#0a6a8f;border-color:#fff}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-top:none;border-radius:0 0 14px 14px;padding:24px;backdrop-filter:blur(6px)}
 .panel.open{display:block}
 .panel h2{margin:0 0 14px}
 video{display:block;width:100%;max-width:450px;max-height:82vh;margin:0 auto 18px;border-radius:10px;background:#000}
@@ -36,20 +36,13 @@ video{display:block;width:100%;max-width:450px;max-height:82vh;margin:0 auto 18p
   </div>
 </section>
 
-<section class="grid" aria-label="Projects">
-  <button class="card" data-p="chess" aria-expanded="false">
-    <span class="tag">Featured project</span>
-    <h2>DOFBOT Chess Robot</h2>
-    <p>Say your move out loud and the arm plays it on a real board.</p>
-  </button>
-  <button class="card" data-p="swing" aria-expanded="false">
-    <span class="tag">Project</span>
-    <h2>Swing Arm with DOFBOT</h2>
-    <p>A simple script that positions the arm and swings balls.</p>
-  </button>
-</section>
+<p class="hint">Click a tab to switch project:</p>
+<nav class="tabs" role="tablist" aria-label="Projects">
+  <button class="tab" role="tab" data-p="chess" aria-selected="true">DOFBOT Chess Robot</button>
+  <button class="tab" role="tab" data-p="swing" aria-selected="false">Swing Arm with DOFBOT</button>
+</nav>
 
-<section class="panel" id="chess">
+<section class="panel" id="chess" role="tabpanel">
   <h2>DOFBOT Chess Robot</h2>
   <video controls preload="metadata" playsinline src="assets/chess-demo.mp4"></video>
   <p>A voice-controlled chess system on a Raspberry Pi 5. You speak the move, the program checks it with the python-chess library, and the DOFBOT arm carries it out on a physical chessboard using custom 3D-printed gripper extensions.</p>
@@ -61,7 +54,7 @@ video{display:block;width:100%;max-width:450px;max-height:82vh;margin:0 auto 18p
   </div>
 </section>
 
-<section class="panel" id="swing">
+<section class="panel" id="swing" role="tabpanel">
   <h2>Swing Arm with DOFBOT</h2>
   <video controls preload="metadata" playsinline src="assets/arm-swing.mp4"></video>
   <p>A short Python script that moves the DOFBOT into a set position and then swings the arm, used to swing balls.</p>
@@ -70,10 +63,10 @@ video{display:block;width:100%;max-width:450px;max-height:82vh;margin:0 auto 18p
 </section>
 </main>
 <script>
-const cards=document.querySelectorAll('.card'),panels=document.querySelectorAll('.panel');
+const cards=document.querySelectorAll('.tab'),panels=document.querySelectorAll('.panel');
 function show(id){
   panels.forEach(p=>{const on=p.id===id;p.classList.toggle('open',on);if(!on){const v=p.querySelector('video');if(v)v.pause();}});
-  cards.forEach(c=>c.setAttribute('aria-expanded',c.dataset.p===id));
+  cards.forEach(c=>c.setAttribute('aria-selected',c.dataset.p===id));
 }
 cards.forEach(c=>c.addEventListener('click',()=>{location.hash=c.dataset.p;}));
 function route(){const id=location.hash.slice(1);show(['chess','swing'].includes(id)?id:'chess');}
