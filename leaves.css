@@ -3,4 +3,6 @@
 main{position:relative;z-index:1}
 .sway{animation:sway 6s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
-@media (prefers-reduced-motion:reduce){.sway{animation:none}}
+.tw{animation:tw 2.4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sway,.tw{animation:none}}
