@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vic | Robotics Projects</title>
+<style>
+:root{--bg:#0f1419;--card:#1a212b;--text:#e8edf2;--mute:#9aa7b5;--acc:#4cc2ff;--line:#2a3441}
+@media (prefers-color-scheme:light){:root{--bg:#f5f7fa;--card:#fff;--text:#16202a;--mute:#5a6775;--acc:#0a7fc2;--line:#dde3ea}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:900px;margin:0 auto;padding:32px 20px 64px}
+.hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:40px}
+.hero img{width:160px;height:160px;border-radius:50%;object-fit:cover;object-position:70% 25%;border:3px solid var(--acc)}
+h1{margin:0 0 6px;font-size:2rem}.hero p{margin:0;color:var(--mute);max-width:520px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:.15s}
+.card:hover,.card[aria-expanded=true]{border-color:var(--acc);transform:translateY(-2px)}
+.card h2{margin:0 0 6px;font-size:1.15rem}.card p{margin:0;color:var(--mute);font-size:.95rem}
+.tag{display:inline-block;font-size:.75rem;color:var(--acc);margin-bottom:8px}
+.panel{display:none;margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.panel.open{display:block}
+.panel h2{margin:0 0 14px}
+video{width:100%;border-radius:10px;background:#000;display:block;margin-bottom:16px}
+.links a{display:inline-block;margin:6px 10px 0 0;padding:8px 14px;border:1px solid var(--acc);border-radius:8px;color:var(--acc);text-decoration:none}
+.links a:hover{background:var(--acc);color:var(--bg)}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <img src="assets/me.jpg" alt="Photo of Vic working on the robotic arm">
+  <div>
+    <h1>Hi, I'm Vic</h1>
+    <p>I build robotics projects with a Raspberry Pi 5 and a DOFBOT robotic arm. Pick a project below to see the video, how it works and the code.</p>
+  </div>
+</section>
+
+<section class="grid" aria-label="Projects">
+  <button class="card" data-p="chess" aria-expanded="false">
+    <span class="tag">Featured project</span>
+    <h2>DOFBOT Chess Robot</h2>
+    <p>Say your move out loud and the arm plays it on a real board.</p>
+  </button>
+  <button class="card" data-p="swing" aria-expanded="false">
+    <span class="tag">Project</span>
+    <h2>Swing Arm with DOFBOT</h2>
+    <p>A simple script that positions the arm and swings balls.</p>
+  </button>
+</section>
+
+<section class="panel" id="chess">
+  <h2>DOFBOT Chess Robot</h2>
+  <video controls preload="metadata" playsinline src="assets/chess-demo.mp4"></video>
+  <p>A voice-controlled chess system on a Raspberry Pi 5. You speak the move, the program checks it with the python-chess library, and the DOFBOT arm carries it out on a physical chessboard using custom 3D-printed gripper extensions.</p>
+  <p><strong>Status:</strong> work in progress. The voice system and the interface are done so far; the arm-control scripts are being finished.</p>
+  <p><strong>Built with:</strong> Python, python-chess, SpeechRecognition, PyQt6, Raspberry Pi 5, DOFBOT.</p>
+  <div class="links">
+    <a href="https://github.com/vic121232/dofbot-chess-robot">Repository</a>
+    <a href="https://github.com/vic121232/dofbot-chess-robot/tree/main/hardware/gripper-extensions">Gripper STL files</a>
+  </div>
+</section>
+
+<section class="panel" id="swing">
+  <h2>Swing Arm with DOFBOT</h2>
+  <video controls preload="metadata" playsinline src="assets/arm-swing.mp4"></video>
+  <p>A short Python script that moves the DOFBOT into a set position and then swings the arm, used to swing balls.</p>
+  <p><strong>Built with:</strong> Python, Arm_Lib, Raspberry Pi 5, DOFBOT.</p>
+  <div class="links"><a href="https://github.com/vic121232/dofbot-arm-swing">Repository</a></div>
+</section>
+</main>
+<script>
+const cards=document.querySelectorAll('.card'),panels=document.querySelectorAll('.panel');
+function show(id){
+  panels.forEach(p=>{const on=p.id===id;p.classList.toggle('open',on);if(!on){const v=p.querySelector('video');if(v)v.pause();}});
+  cards.forEach(c=>c.setAttribute('aria-expanded',c.dataset.p===id));
+}
+cards.forEach(c=>c.addEventListener('click',()=>{location.hash=c.dataset.p;}));
+function route(){const id=location.hash.slice(1);show(['chess','swing'].includes(id)?id:'chess');}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
