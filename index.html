@@ -25,7 +25,6 @@ video{display:block;width:100%;max-width:450px;max-height:82vh;margin:0 auto 18p
 .links a{display:inline-block;margin:6px 10px 0 0;padding:8px 14px;border:1px solid #fff;border-radius:8px;color:#fff;text-decoration:none}
 .links a:hover{background:#fff;color:#007BA7}
 </style>
-<link rel="stylesheet" href="leaves.css">
 </head>
 <body>
 <main>
@@ -73,6 +72,5 @@ cards.forEach(c=>c.addEventListener('click',()=>{location.hash=c.dataset.p;}));
 function route(){const id=location.hash.slice(1);show(['chess','swing'].includes(id)?id:'chess');}
 addEventListener('hashchange',route);route();
 </script>
-<script src="leaves.js"></script>
 </body>
 </html>
