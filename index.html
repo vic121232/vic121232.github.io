@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vic | Robotics Projects</title>
 <style>
-:root{--bg:#0f1419;--card:#1a212b;--text:#e8edf2;--mute:#9aa7b5;--acc:#4cc2ff;--line:#2a3441}
-@media (prefers-color-scheme:light){:root{--bg:#f5f7fa;--card:#fff;--text:#16202a;--mute:#5a6775;--acc:#0a7fc2;--line:#dde3ea}}
+:root{--text:#fff;--mute:rgba(255,255,255,.82);--acc:#fff;--card:rgba(0,0,0,.28);--line:rgba(255,255,255,.3)}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--text)}
+html{min-height:100%;background:#40826D}
+body{margin:0;min-height:100vh;font:16px/1.6 system-ui,sans-serif;color:var(--text);background:linear-gradient(to left,#40826D,#007BA7) fixed}
 main{max-width:900px;margin:0 auto;padding:32px 20px 64px}
 .hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:40px}
-.hero img{width:160px;height:160px;border-radius:50%;object-fit:cover;object-position:70% 25%;border:3px solid var(--acc)}
+.hero img{width:160px;height:160px;border-radius:50%;object-fit:cover;object-position:70% 25%;border:3px solid #fff}
 h1{margin:0 0 6px;font-size:2rem}.hero p{margin:0;color:var(--mute);max-width:520px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:.15s}
-.card:hover,.card[aria-expanded=true]{border-color:var(--acc);transform:translateY(-2px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:.15s;backdrop-filter:blur(6px)}
+.card:hover,.card[aria-expanded=true]{border-color:#fff;transform:translateY(-2px);background:rgba(0,0,0,.4)}
 .card h2{margin:0 0 6px;font-size:1.15rem}.card p{margin:0;color:var(--mute);font-size:.95rem}
-.tag{display:inline-block;font-size:.75rem;color:var(--acc);margin-bottom:8px}
-.panel{display:none;margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.tag{display:inline-block;font-size:.75rem;color:#fff;opacity:.85;margin-bottom:8px}
+.panel{display:none;margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;backdrop-filter:blur(6px)}
 .panel.open{display:block}
 .panel h2{margin:0 0 14px}
-video{width:100%;border-radius:10px;background:#000;display:block;margin-bottom:16px}
-.links a{display:inline-block;margin:6px 10px 0 0;padding:8px 14px;border:1px solid var(--acc);border-radius:8px;color:var(--acc);text-decoration:none}
-.links a:hover{background:var(--acc);color:var(--bg)}
+video{display:block;width:100%;max-width:300px;max-height:55vh;margin:0 auto 18px;border-radius:10px;background:#000}
+.links a{display:inline-block;margin:6px 10px 0 0;padding:8px 14px;border:1px solid #fff;border-radius:8px;color:#fff;text-decoration:none}
+.links a:hover{background:#fff;color:#007BA7}
 </style>
 </head>
 <body>
